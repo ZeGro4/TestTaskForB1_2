@@ -1,0 +1,20 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <form asp-controller="Home" asp-action="Upload" method="post" enctype="multipart/form-data">
+    <input type="file" name="uploads" /> </<br />
+    <input type="submit" value="Upload"/>
+  
+</form>
+    <div>
+        <h2>DownloadedFiles</h2>
+        @foreach (var i in ViewBag.ListFiles)
+        {
+            <div>@i</div>
+        }
+    </div>
+    
+</div>
